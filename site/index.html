@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grawmatonic — free vinyl detune VST3 by Sawdat</title>
+<meta name="description" content="Grawmatonic is a free VST3 for Windows that bends audio like a warped record: slow drift, a bump on every turn, warmth and aged tone, plus a key filter. Made by Sawdat.">
+<meta property="og:title" content="Grawmatonic — free vinyl detune VST3">
+<meta property="og:description" content="Records never spin true. A free vinyl wobble plugin for Windows by Sawdat.">
+<meta property="og:image" content="/grawmatonic-hud.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@200;300;400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030405;color:#d7e3ec;font-family:Barlow,sans-serif;font-weight:300;font-size:19px;line-height:1.5}
+a{color:#2f9bff}a:hover{color:#d7e3ec}
+a:focus-visible,button:focus-visible{outline:2px solid #2f9bff;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:.3em}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:17px}
+.links a{color:#8597a5;text-decoration:none}.links a:hover{color:#d7e3ec}
+.links .outline{color:#d7e3ec;border:2px solid #2f9bff;border-radius:12px;padding:9px 18px}
+.hero{position:relative;overflow:hidden;border-top:1px solid #16202a;border-bottom:1px solid #16202a}
+.trace-box{position:absolute;inset:0;overflow:hidden}
+.trace{display:block;width:200%;height:100%;animation:scroll 14s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.trace{animation:none}}
+.hero-in{position:relative;padding-top:120px;padding-bottom:110px;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+h1{margin:0;font-size:clamp(56px,10vw,128px);font-weight:200;line-height:.92;letter-spacing:-.02em;max-width:11ch}
+.lede{margin:0;max-width:34em;font-size:22px;background:rgba(3,4,5,.72)}
+.btn{background:#2f9bff;color:#030405;text-decoration:none;font-weight:500;border-radius:12px;padding:14px 24px;display:inline-block}
+.btn:hover{color:#030405;background:#62b4ff}
+.muted{color:#8597a5}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.shot{display:block;width:100%;height:auto;border-radius:18px;border:2px solid #3d4b57}
+.split{display:flex;flex-wrap:wrap;gap:48px;padding-top:72px;padding-bottom:72px}
+.split>.intro{flex:1 1 300px;min-width:0}.split>.body{flex:2 1 560px;min-width:0}
+h2{margin:0 0 14px;font-size:48px;font-weight:200;line-height:1.05}
+.panel{border:2px solid #3d4b57;border-radius:18px;background:#0b0f13}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:18px 22px;border-bottom:1px solid #16202a}
+.ctl:last-child{border-bottom:0}
+.ctl-name{width:110px;font-size:22px;font-weight:400}.ctl-text{flex:1 1 260px;min-width:0;color:#b5c3ce}
+.band{background:#0b0f13;border-top:1px solid #16202a;border-bottom:1px solid #16202a}
+.demo{border:2px solid #3d4b57;border-radius:18px;background:#030405;padding:20px;display:flex;flex-direction:column;gap:16px}
+.notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.note{height:78px;border-radius:12px;border:2px solid #3d4b57;background:#030405;color:#8597a5;font:inherit;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0}
+.note .mark{width:16px;height:16px;position:relative}
+.note[aria-pressed=true]{border-color:#2f9bff;color:#d7e3ec}
+.note[aria-pressed=true] .mark{border-radius:9px;border:2.5px solid #2f9bff}
+.note[aria-pressed=false] .mark::before,.note[aria-pressed=false] .mark::after{content:"";position:absolute;left:-1px;top:7px;width:18px;height:2px;background:#e8245c;transform:rotate(45deg)}
+.note[aria-pressed=false] .mark::after{transform:rotate(-45deg)}
+.key{font-size:34px;font-weight:200;color:#27e07a;line-height:1}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border-top:1px solid #3d4b57}
+dt,dd{margin:0;padding:14px 0;border-bottom:1px solid #16202a}dt{color:#8597a5}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:14px}
+ol li{flex:1 1 280px;min-width:0;border:2px solid #3d4b57;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.step-n{font-size:56px;font-weight:200;line-height:1}.step-t{font-size:22px;font-weight:400}.step-d{color:#b5c3ce;overflow-wrap:anywhere}
+footer{border-top:1px solid #16202a}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8597a5;font-size:15px;padding-top:22px;padding-bottom:22px}
+@media (max-width:560px){.notes{grid-template-columns:repeat(4,minmax(0,1fr))}h2{font-size:38px}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 52 52" aria-hidden="true" fill="none"><circle cx="26" cy="26" r="23" stroke="#e8245c" stroke-width="1.6" stroke-dasharray="0.1 4.5" stroke-linecap="round"/><circle cx="26" cy="26" r="15" stroke="#2f9bff" stroke-width="2.5"/><path d="M4 26 C14 16 18 36 26 26 S38 16 48 26" stroke="#27e07a" stroke-width="2"/></svg><span>GRAWMATONIC</span></div>
+  <nav class="links" aria-label="Main">
+    <a href="#controls">Controls</a><a href="#filter">Key filter</a><a href="#install">Install</a><a href="__GITHUB_URL__">Source</a>
+    <a class="outline" href="__DOWNLOAD_URL__">Download</a>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="trace-box" aria-hidden="true">
+    <svg class="trace" viewBox="0 0 2400 400" preserveAspectRatio="none" fill="none">
+      <path d="M0 200 L2400 200" stroke="#16202a" vector-effect="non-scaling-stroke"/>
+      <path d="M0 160.5 L6 150.3 L12 148.0 L18 149.6 L24 143.1 L30 123.0 L36 97.7 L42 80.0 L48 74.3 L54 75.8 L60 80.4 L66 89.7 L72 104.5 L78 118.4 L84 122.5 L90 116.4 L96 109.9 L102 111.5 L108 118.3 L114 120.6 L120 115.2 L126 110.1 L132 113.2 L138 121.4 L144 125.0 L150 121.0 L156 117.2 L162 121.6 L168 131.1 L174 135.9 L180 133.0 L186 130.3 L192 135.7 L198 146.1 L204 151.8 L210 149.7 L216 147.1 L222 149.9 L228 152.3 L234 143.9 L240 125.1 L246 110.7 L252 114.9 L258 135.9 L264 158.8 L270 173.3 L276 182.3 L282 193.2 L288 205.4 L294 211.5 L300 209.5 L306 207.4 L312 213.0 L318 223.3 L324 228.6 L330 225.8 L336 222.8 L342 227.6 L348 236.9 L354 241.2 L360 237.4 L366 233.3 L372 236.9 L378 245.2 L384 248.3 L390 243.2 L396 238.0 L402 240.3 L408 247.3 L414 248.8 L420 240.4 L426 227.4 L432 215.8 L438 204.5 L444 190.1 L450 176.6 L456 175.0 L462 190.2 L468 212.0 L474 224.4 L480 222.6 L486 216.2 L492 215.8 L498 219.8 L504 218.9 L510 209.9 L516 200.8 L522 199.6 L528 203.2 L534 201.9 L540 192.7 L546 183.5 L552 182.2 L558 185.8 L564 184.6 L570 175.6 L576 166.6 L582 165.7 L588 169.7 L594 168.9 L600 160.5 L606 152.2 L612 151.8 L618 155.3 L624 150.6 L630 132.4 L636 109.0 L642 93.1 L648 89.2 L654 92.5 L660 98.9 L666 110.0 L672 126.6 L678 142.2 L684 148.0 L690 143.6 L696 138.8 L702 142.1 L708 150.5 L714 154.3 L720 150.5 L726 146.9 L732 151.4 L738 161.1 L744 166.1 L750 163.4 L756 161.0 L762 166.6 L768 177.3 L774 183.3 L780 181.5 L786 179.9 L792 186.4 L798 197.8 L804 204.4 L810 203.2 L816 201.4 L822 204.9 L828 208.1 L834 200.4 L840 182.1 L846 168.3 L852 173.0 L858 194.4 L864 217.7 L870 232.5 L876 241.8 L882 252.9 L888 265.3 L894 271.5 L900 269.5 L906 267.4 L912 272.9 L918 283.0 L924 288.1 L930 285.1 L936 281.8 L942 286.1 L948 295.1 L954 298.8 L960 294.5 L966 289.8 L972 292.7 L978 300.2 L984 302.6 L990 296.7 L996 290.5 L1002 292.0 L1008 297.9 L1014 298.4 L1020 289.0 L1026 274.8 L1032 262.0 L1038 249.5 L1044 233.8 L1050 219.0 L1056 216.1 L1062 229.9 L1068 250.3 L1074 261.2 L1080 257.9 L1086 250.0 L1092 248.0 L1098 250.4 L1104 247.8 L1110 237.1 L1116 226.4 L1122 223.4 L1128 225.3 L1134 222.2 L1140 211.3 L1146 200.2 L1152 197.1 L1158 198.9 L1164 195.8 L1170 185.0 L1176 174.1 L1182 171.3 L1188 173.4 L1194 170.8 L1200 160.5 L1206 150.3 L1212 148.0 L1218 149.6 L1224 143.1 L1230 123.0 L1236 97.7 L1242 80.0 L1248 74.3 L1254 75.8 L1260 80.4 L1266 89.7 L1272 104.5 L1278 118.4 L1284 122.5 L1290 116.4 L1296 109.9 L1302 111.5 L1308 118.3 L1314 120.6 L1320 115.2 L1326 110.1 L1332 113.2 L1338 121.4 L1344 125.0 L1350 121.0 L1356 117.2 L1362 121.6 L1368 131.1 L1374 135.9 L1380 133.0 L1386 130.3 L1392 135.7 L1398 146.1 L1404 151.8 L1410 149.7 L1416 147.1 L1422 149.9 L1428 152.3 L1434 143.9 L1440 125.1 L1446 110.7 L1452 114.9 L1458 135.9 L1464 158.8 L1470 173.3 L1476 182.3 L1482 193.2 L1488 205.4 L1494 211.5 L1500 209.5 L1506 207.4 L1512 213.0 L1518 223.3 L1524 228.6 L1530 225.8 L1536 222.8 L1542 227.6 L1548 236.9 L1554 241.2 L1560 237.4 L1566 233.3 L1572 236.9 L1578 245.2 L1584 248.3 L1590 243.2 L1596 238.0 L1602 240.3 L1608 247.3 L1614 248.8 L1620 240.4 L1626 227.4 L1632 215.8 L1638 204.5 L1644 190.1 L1650 176.6 L1656 175.0 L1662 190.2 L1668 212.0 L1674 224.4 L1680 222.6 L1686 216.2 L1692 215.8 L1698 219.8 L1704 218.9 L1710 209.9 L1716 200.8 L1722 199.6 L1728 203.2 L1734 201.9 L1740 192.7 L1746 183.5 L1752 182.2 L1758 185.8 L1764 184.6 L1770 175.6 L1776 166.6 L1782 165.7 L1788 169.7 L1794 168.9 L1800 160.5 L1806 152.2 L1812 151.8 L1818 155.3 L1824 150.6 L1830 132.4 L1836 109.0 L1842 93.1 L1848 89.2 L1854 92.5 L1860 98.9 L1866 110.0 L1872 126.6 L1878 142.2 L1884 148.0 L1890 143.6 L1896 138.8 L1902 142.1 L1908 150.5 L1914 154.3 L1920 150.5 L1926 146.9 L1932 151.4 L1938 161.1 L1944 166.1 L1950 163.4 L1956 161.0 L1962 166.6 L1968 177.3 L1974 183.3 L1980 181.5 L1986 179.9 L1992 186.4 L1998 197.8 L2004 204.4 L2010 203.2 L2016 201.4 L2022 204.9 L2028 208.1 L2034 200.4 L2040 182.1 L2046 168.3 L2052 173.0 L2058 194.4 L2064 217.7 L2070 232.5 L2076 241.8 L2082 252.9 L2088 265.3 L2094 271.5 L2100 269.5 L2106 267.4 L2112 272.9 L2118 283.0 L2124 288.1 L2130 285.1 L2136 281.8 L2142 286.1 L2148 295.1 L2154 298.8 L2160 294.5 L2166 289.8 L2172 292.7 L2178 300.2 L2184 302.6 L2190 296.7 L2196 290.5 L2202 292.0 L2208 297.9 L2214 298.4 L2220 289.0 L2226 274.8 L2232 262.0 L2238 249.5 L2244 233.8 L2250 219.0 L2256 216.1 L2262 229.9 L2268 250.3 L2274 261.2 L2280 257.9 L2286 250.0 L2292 248.0 L2298 250.4 L2304 247.8 L2310 237.1 L2316 226.4 L2322 223.4 L2328 225.3 L2334 222.2 L2340 211.3 L2346 200.2 L2352 197.1 L2358 198.9 L2364 195.8 L2370 185.0 L2376 174.1 L2382 171.3 L2388 173.4 L2394 170.8 L2400 160.5" stroke="#e8245c" stroke-width="1.6" opacity=".8" vector-effect="non-scaling-stroke"/>
+      <path d="M0 160.5 L6 156.0 L12 151.7 L18 147.5 L24 143.6 L30 139.9 L36 136.4 L42 133.1 L48 130.1 L54 127.3 L60 124.8 L66 122.6 L72 120.6 L78 118.9 L84 117.5 L90 116.4 L96 115.6 L102 115.1 L108 114.8 L114 114.9 L120 115.2 L126 115.8 L132 116.7 L138 117.9 L144 119.3 L150 121.0 L156 123.0 L162 125.1 L168 127.5 L174 130.2 L180 133.0 L186 136.0 L192 139.2 L198 142.6 L204 146.1 L210 149.8 L216 153.5 L222 157.4 L228 161.4 L234 165.4 L240 169.5 L246 173.6 L252 177.7 L258 181.9 L264 186.0 L270 190.1 L276 194.2 L282 198.1 L288 202.0 L294 205.8 L300 209.5 L306 213.1 L312 216.5 L318 219.8 L324 222.9 L330 225.8 L336 228.5 L342 231.1 L348 233.4 L354 235.5 L360 237.4 L366 239.1 L372 240.5 L378 241.6 L384 242.6 L390 243.2 L396 243.7 L402 243.8 L408 243.8 L414 243.5 L420 242.9 L426 242.1 L432 241.0 L438 239.8 L444 238.3 L450 236.6 L456 234.6 L462 232.5 L468 230.2 L474 227.7 L480 225.1 L486 222.3 L492 219.4 L498 216.3 L504 213.1 L510 209.9 L516 206.5 L522 203.1 L528 199.7 L534 196.2 L540 192.7 L546 189.2 L552 185.7 L558 182.3 L564 178.9 L570 175.6 L576 172.3 L582 169.2 L588 166.1 L594 163.2 L600 160.5 L606 157.9 L612 155.4 L618 153.2 L624 151.1 L630 149.2 L636 147.6 L642 146.2 L648 145.0 L654 144.0 L660 143.3 L666 142.9 L672 142.7 L678 142.7 L684 143.1 L690 143.6 L696 144.5 L702 145.6 L708 147.0 L714 148.6 L720 150.5 L726 152.6 L732 155.0 L738 157.6 L744 160.4 L750 163.4 L756 166.7 L762 170.1 L768 173.8 L774 177.6 L780 181.5 L786 185.6 L792 189.9 L798 194.2 L804 198.7 L810 203.2 L816 207.8 L822 212.5 L828 217.2 L834 221.9 L840 226.5 L846 231.2 L852 235.9 L858 240.4 L864 245.0 L870 249.4 L876 253.7 L882 257.9 L888 261.9 L894 265.8 L900 269.5 L906 273.1 L912 276.4 L918 279.5 L924 282.4 L930 285.1 L936 287.5 L942 289.6 L948 291.5 L954 293.1 L960 294.5 L966 295.5 L972 296.3 L978 296.7 L984 296.9 L990 296.7 L996 296.2 L1002 295.5 L1008 294.4 L1014 293.1 L1020 291.4 L1026 289.5 L1032 287.3 L1038 284.8 L1044 282.0 L1050 279.0 L1056 275.7 L1062 272.2 L1068 268.5 L1074 264.5 L1080 260.4 L1086 256.0 L1092 251.5 L1098 246.9 L1104 242.1 L1110 237.1 L1116 232.1 L1122 227.0 L1128 221.8 L1134 216.5 L1140 211.3 L1146 206.0 L1152 200.7 L1158 195.4 L1164 190.1 L1170 185.0 L1176 179.8 L1182 174.8 L1188 169.9 L1194 165.1 L1200 160.5 L1206 156.0 L1212 151.7 L1218 147.5 L1224 143.6 L1230 139.9 L1236 136.4 L1242 133.1 L1248 130.1 L1254 127.3 L1260 124.8 L1266 122.6 L1272 120.6 L1278 118.9 L1284 117.5 L1290 116.4 L1296 115.6 L1302 115.1 L1308 114.8 L1314 114.9 L1320 115.2 L1326 115.8 L1332 116.7 L1338 117.9 L1344 119.3 L1350 121.0 L1356 123.0 L1362 125.1 L1368 127.5 L1374 130.2 L1380 133.0 L1386 136.0 L1392 139.2 L1398 142.6 L1404 146.1 L1410 149.8 L1416 153.5 L1422 157.4 L1428 161.4 L1434 165.4 L1440 169.5 L1446 173.6 L1452 177.7 L1458 181.9 L1464 186.0 L1470 190.1 L1476 194.2 L1482 198.1 L1488 202.0 L1494 205.8 L1500 209.5 L1506 213.1 L1512 216.5 L1518 219.8 L1524 222.9 L1530 225.8 L1536 228.5 L1542 231.1 L1548 233.4 L1554 235.5 L1560 237.4 L1566 239.1 L1572 240.5 L1578 241.6 L1584 242.6 L1590 243.2 L1596 243.7 L1602 243.8 L1608 243.8 L1614 243.5 L1620 242.9 L1626 242.1 L1632 241.0 L1638 239.8 L1644 238.3 L1650 236.6 L1656 234.6 L1662 232.5 L1668 230.2 L1674 227.7 L1680 225.1 L1686 222.3 L1692 219.4 L1698 216.3 L1704 213.1 L1710 209.9 L1716 206.5 L1722 203.1 L1728 199.7 L1734 196.2 L1740 192.7 L1746 189.2 L1752 185.7 L1758 182.3 L1764 178.9 L1770 175.6 L1776 172.3 L1782 169.2 L1788 166.1 L1794 163.2 L1800 160.5 L1806 157.9 L1812 155.4 L1818 153.2 L1824 151.1 L1830 149.2 L1836 147.6 L1842 146.2 L1848 145.0 L1854 144.0 L1860 143.3 L1866 142.9 L1872 142.7 L1878 142.7 L1884 143.1 L1890 143.6 L1896 144.5 L1902 145.6 L1908 147.0 L1914 148.6 L1920 150.5 L1926 152.6 L1932 155.0 L1938 157.6 L1944 160.4 L1950 163.4 L1956 166.7 L1962 170.1 L1968 173.8 L1974 177.6 L1980 181.5 L1986 185.6 L1992 189.9 L1998 194.2 L2004 198.7 L2010 203.2 L2016 207.8 L2022 212.5 L2028 217.2 L2034 221.9 L2040 226.5 L2046 231.2 L2052 235.9 L2058 240.4 L2064 245.0 L2070 249.4 L2076 253.7 L2082 257.9 L2088 261.9 L2094 265.8 L2100 269.5 L2106 273.1 L2112 276.4 L2118 279.5 L2124 282.4 L2130 285.1 L2136 287.5 L2142 289.6 L2148 291.5 L2154 293.1 L2160 294.5 L2166 295.5 L2172 296.3 L2178 296.7 L2184 296.9 L2190 296.7 L2196 296.2 L2202 295.5 L2208 294.4 L2214 293.1 L2220 291.4 L2226 289.5 L2232 287.3 L2238 284.8 L2244 282.0 L2250 279.0 L2256 275.7 L2262 272.2 L2268 268.5 L2274 264.5 L2280 260.4 L2286 256.0 L2292 251.5 L2298 246.9 L2304 242.1 L2310 237.1 L2316 232.1 L2322 227.0 L2328 221.8 L2334 216.5 L2340 211.3 L2346 206.0 L2352 200.7 L2358 195.4 L2364 190.1 L2370 185.0 L2376 179.8 L2382 174.8 L2388 169.9 L2394 165.1 L2400 160.5" stroke="#2f9bff" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+      <path d="M50 69.1 L250 116.4 L450 176.6 L650 84.6 L850 174.3 L1050 219.0 L1250 69.1 L1450 116.4 L1650 176.6 L1850 84.6 L2050 174.3 L2250 219.0" stroke="#27e07a" stroke-width="1.2" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
+  <div class="wrap hero-in">
+    <h1>Records never spin true.</h1>
+    <p class="lede">Grawmatonic bends your audio the way a warped record does: a slow drift, a small bump on every turn, some warmth and an aged tone. No crackle, and the track stays in key.</p>
+    <div class="row"><a class="btn" href="__DOWNLOAD_URL__">Download free for Windows</a><span class="muted lede" style="font-size:17px">Free. VST3 for 64-bit Windows.</span></div>
+  </div>
+</section>
+<div class="wrap" style="padding-top:72px;padding-bottom:24px"><img class="shot" src="/grawmatonic-hud.png" width="880" height="640" alt="The Grawmatonic plugin window: spinning platter, pitch graph, six gauges and the key filter"></div>
+<section id="controls" class="wrap split">
+  <div class="intro"><h2>Six gauges, one warped record</h2><p class="muted" style="margin:0;max-width:28em">Each control maps to something a real turntable does wrong. Turn up the ones you want and leave the rest at zero.</p></div>
+  <div class="body panel"><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M2 12 C8 0 14 0 20 12 S32 24 42 12" stroke="#2f9bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Wow</span><span class="ctl-text">A slow, smooth pitch sway of up to about ±30 cents, like an off-centre record.</span></div><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M3 18 L12 6 L22 15 L31 4 L41 12" stroke="#27e07a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Drift</span><span class="ctl-text">The wow wanders in speed and depth, with a slow random pitch walk on top.</span></div><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M2 18 L12 18 C15 18 15 4 18 4 C21 4 21 18 24 18 L42 18" stroke="#e8245c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Bump</span><span class="ctl-text">A small pitch bump on every turn of the record, plus light flutter. Pick 33 or 45 RPM.</span></div><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M2 20 L10 20 C18 20 18 4 26 4 L42 4" stroke="#e8245c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Saturate</span><span class="ctl-text">Soft, slightly uneven clipping that thickens the sound without harsh distortion.</span></div><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M2 18 C8 18 10 6 16 6 L28 6 C34 6 36 18 42 18" stroke="#2f9bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Color</span><span class="ctl-text">Thinner lows, softer highs and a little mid push: the sound of a worn pressing.</span></div><div class="ctl"><svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true" fill="none"><path d="M2 4 C14 4 18 20 30 20 L42 20 M2 20 C14 20 18 4 30 4 L42 4" stroke="#2f9bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-name">Mix</span><span class="ctl-text">Blend with the original. Around half and half gives a lush, doubled chorus.</span></div></div>
+</section>
+<section id="filter" class="band">
+  <div class="wrap split" style="align-items:center;padding-top:80px;padding-bottom:80px">
+    <div class="intro" style="flex:1 1 380px"><h2>Out-of-key notes disappear. Nothing gets retuned.</h2><p style="margin:0;color:#b5c3ce;max-width:30em">Choose a key or click notes yourself. Sound that lands on a removed note fades out, so the drift stays natural and kept notes are untouched. Tolerance sets how far the wobble may wander before it's cut, and Strength sets how much is removed. Bass below about 150 Hz always passes.</p></div>
+    <div class="body demo" style="flex:1 1 460px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="muted" style="font-size:16px">Try it: tap a note</span><span class="key" id="key">A MIN</span></div>
+      <div class="notes"><button class="note" data-i="0" aria-pressed="true"><span>C</span><span class="mark"></span></button><button class="note" data-i="1" aria-pressed="false"><span>C#</span><span class="mark"></span></button><button class="note" data-i="2" aria-pressed="true"><span>D</span><span class="mark"></span></button><button class="note" data-i="3" aria-pressed="false"><span>D#</span><span class="mark"></span></button><button class="note" data-i="4" aria-pressed="true"><span>E</span><span class="mark"></span></button><button class="note" data-i="5" aria-pressed="true"><span>F</span><span class="mark"></span></button><button class="note" data-i="6" aria-pressed="false"><span>F#</span><span class="mark"></span></button><button class="note" data-i="7" aria-pressed="true"><span>G</span><span class="mark"></span></button><button class="note" data-i="8" aria-pressed="false"><span>G#</span><span class="mark"></span></button><button class="note" data-i="9" aria-pressed="true"><span>A</span><span class="mark"></span></button><button class="note" data-i="10" aria-pressed="false"><span>A#</span><span class="mark"></span></button><button class="note" data-i="11" aria-pressed="true"><span>B</span><span class="mark"></span></button></div>
+      <span class="muted" style="font-size:16px" id="kept">7 of 12 notes kept. Crossed-out notes are removed from the sound.</span>
+    </div>
+  </div>
+</section>
+<section class="wrap split">
+  <div class="intro"><h2>Specs</h2><p class="muted" style="margin:0;max-width:28em">Every wobble swings evenly above and below the original pitch, so the track drifts without sliding out of tune.</p></div>
+  <dl class="body"><dt>Price</dt><dd>Free</dd><dt>Made by</dt><dd>Sawdat</dd><dt>Format</dt><dd>VST3, plus a standalone app</dd><dt>Platform</dt><dd>Windows, 64-bit</dd><dt>Channels</dt><dd>Mono or stereo</dd><dt>Record speeds</dt><dd>33 1/3 and 45 RPM</dd><dt>Key filter</dt><dd>12 notes, 7 scale presets</dd><dt>Latency</dt><dd>About 135 ms at 48 kHz, compensated by your DAW</dd></dl>
+</section>
+<section id="install" style="border-top:1px solid #16202a">
+  <div class="wrap" style="padding-top:72px;padding-bottom:88px;display:flex;flex-direction:column;gap:32px">
+    <h2 style="margin:0">Install in three steps</h2>
+    <ol><li><span class="step-n" style="color:#2f9bff">1</span><span class="step-t">Download</span><span class="step-d">Get the zip and unpack the Grawmatonic.vst3 folder.</span></li><li><span class="step-n" style="color:#e8245c">2</span><span class="step-t">Copy it</span><span class="step-d">Move it to C:\Program Files\Common Files\VST3</span></li><li><span class="step-n" style="color:#27e07a">3</span><span class="step-t">Rescan</span><span class="step-d">Rescan plugins in your DAW and load it on a track.</span></li></ol>
+    <div class="row" style="gap:16px"><a class="btn" href="__DOWNLOAD_URL__" style="font-size:21px;padding:16px 28px">Download Grawmatonic</a><span class="muted">Free. Source code on <a href="__GITHUB_URL__">GitHub</a>.</span></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>Made by <a href="https://soundcloud.com/sawdat">Sawdat</a></span><span>© 2027 Sawdat. Set in Barlow (SIL Open Font License)</span></div></footer>
+<script>
+(function(){
+  var names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var scales=[['MIN',[0,2,3,5,7,8,10]],['MAJ',[0,2,4,5,7,9,11]],['PMN',[0,3,5,7,10]],['PMJ',[0,2,4,7,9]]];
+  var order=[9,0,2,4,5,7,11,1,3,6,8,10];
+  var btns=[].slice.call(document.querySelectorAll('.note'));
+  function update(){
+    var mask=0,kept=0;
+    btns.forEach(function(b,i){if(b.getAttribute('aria-pressed')==='true'){mask|=1<<i;kept++;}});
+    var label='CUSTOM';
+    outer: for(var s=0;s<scales.length;s++)for(var r=0;r<12;r++){
+      var m=scales[s][1].reduce(function(a,st){return a|(1<<((order[r]+st)%12));},0);
+      if(m===mask){label=names[order[r]]+' '+scales[s][0];break outer;}
+    }
+    if(mask===0)label='NONE';if(mask===4095)label='CHROM';
+    document.getElementById('key').textContent=label;
+    document.getElementById('kept').textContent=kept+' of 12 notes kept. Crossed-out notes are removed from the sound.';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');update();});
+    b.setAttribute('aria-label',b.textContent.trim());});
+})();
+</script>
+</body>
+</html>

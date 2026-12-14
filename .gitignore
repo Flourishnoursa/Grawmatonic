@@ -1,0 +1,5 @@
+build/
+dist/
+.netlify/
+*.zip
+.DS_Store
