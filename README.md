@@ -1,5 +1,7 @@
 # Grawmatonic 1.0
 
+**[Download for Windows (free)](https://github.com/Flourishnoursa/Grawmatonic/releases/latest/download/Grawmatonic-Windows-x64.zip)** · Made by [Sawdat](https://soundcloud.com/sawdat)
+
 Vinyl-style detune plugin (VST3, Windows 64-bit) with saturation, color and a
 scale filter that removes out-of-key notes without retuning anything.
 
